@@ -1,0 +1,62 @@
+<h1>MODULO CLIENTES</h1>
+
+<div class="container py-5" style="max-width:1200px;">
+  <h3 class="fw-bold mb-4 text-center">👤 Gestión de Usuarios y Clientes</h3>
+
+  <!-- FORM USUARIO -->
+  <div id="us_form"
+    style="background:#fff;border-radius:20px;padding:25px; box-shadow:0 10px 25px rgba(0,0,0,0.15); margin-bottom:30px;">
+    <input type="hidden" id="us_id">
+    <div class="row g-4">
+      <div class="col-md-6"><label>Nombre</label><input type="text" id="us_nombre" class="form-control"></div>
+      <div class="col-md-6"><label>Email</label><input type="email" id="us_email" class="form-control"></div>
+      <div class="col-md-6"><label>Contraseña</label><input type="password" id="us_contrasena" class="form-control">
+      </div>
+      <div class="col-md-6"><label>Teléfono</label><input type="text" id="us_telefono" class="form-control"></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button onclick="us_crear()" class="btn btn-success">Crear Usuario</button>
+      <button onclick="limpiarTodo()" class="btn btn-secondary">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- FORM CLIENTE -->
+  <div id="cl_form"
+    style="display:none;background:#f8f9fa;border-radius:20px;padding:25px; border: 2px solid #dee2e6; margin-bottom:30px;">
+    <h5 class="mb-3 text-primary">📊 Datos de Salud y Membresía</h5>
+    <div class="row g-4">
+      <div class="col-md-4"><label>Peso (kg)</label><input type="number" id="cl_peso" class="form-control"></div>
+      <div class="col-md-4"><label>Fecha Nacimiento</label><input type="date" id="cl_fechaNacimiento"
+          class="form-control"></div>
+      <div class="col-md-4"><label>Altura</label><input type="number" step="0.01" id="cl_altura" class="form-control"
+          placeholder="Ej: 170 o 1.70"></div>
+      <div class="col-md-6"><label>Mensualidad (₡)</label><input type="number" id="cl_mensualidad" class="form-control">
+      </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button onclick="cl_crear()" class="btn btn-primary">Guardar Datos de Cliente</button>
+      <button onclick="cl_cancelar()" class="btn btn-danger">Cancelar</button>
+    </div>
+  </div>
+
+
+  <div class="table-responsive" style="background:#fff;border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Teléfono</th>
+          <th>Peso</th>
+          <th>Edad</th>
+          <th>Altura</th>
+          <th>IMC</th>
+          <th>Mensualidad</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="us_tabla"></tbody>
+    </table>
+  </div>
+</div>

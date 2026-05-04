@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnovaFitness - Rutinas</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="rutinas/css/rutina.css">
+</head>
+
+<body>
+
+    <div class="rutina-wrap">
+        <div class="rf-brand">InnovaFitnessCR</div>
+
+        <div id="seccionFormularioAdmin" style="display:none;">
+            <h2 class="rf-title">Gestión de Rutinas</h2>
+            <p class="rf-sub">Crea o modifica los planes de entrenamiento.</p>
+
+            <div class="rf-card">
+                <div class="rf-field">
+                    <label class="rf-label">Nombre de la Rutina</label>
+                    <input id="rNombre" type="text" class="rf-input" placeholder="Ej: Empuje - Hipertrofia">
+                </div>
+                <div class="rf-field">
+                    <label class="rf-label">Descripción</label>
+                    <textarea id="rDesc" rows="2" class="rf-textarea"
+                        placeholder="Breve detalle de los objetivos..."></textarea>
+                </div>
+                <div class="rf-grid2">
+                    <div class="rf-field">
+                        <label class="rf-label">Dificultad</label>
+                        <select id="rDif" class="rf-select">
+                            <option value="PRINCIPIANTE">Principiante</option>
+                            <option value="INTERMEDIO">Intermedio</option>
+                            <option value="AVANZADO">Avanzado</option>
+                        </select>
+                    </div>
+                    <div class="rf-field">
+                        <label class="rf-label">Categoría</label>
+                        <select id="rCat" class="rf-select" onchange="filtrarEjercicios()">
+                            <option value="">Seleccione...</option>
+                            <option value="CUERPO_COMPLETO">Cuerpo Completo</option>
+                            <option value="TREN_SUPERIOR">Tren Superior</option>
+                            <option value="TREN_INFERIOR">Tren Inferior</option>
+                            <option value="CARDIO">Cardio / Resistencia</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rf-card" id="secEjercicios" style="display:none">
+                <div class="rf-sec-label">Ejercicios Disponibles</div>
+                <div id="listaEjercicios"></div>
+            </div>
+
+            <div class="rf-card" id="secAgregados" style="display:none">
+                <div class="rf-sec-label">Ejercicios en esta Rutina</div>
+                <div id="listaAgregados"></div>
+            </div>
+
+            <button class="rf-btn rf-btn-accent" id="btnGuardar" onclick="guardarRutina()"
+                style="width: 100%; margin-top: 20px;">
+                GUARDAR PLAN DE ENTRENAMIENTO
+            </button>
+        </div>
+
+        <hr style="margin:40px 0; border:0; border-top:1px solid #333;">
+        <div class="filtros-container" style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button id="btn-mostrar-todo" class="rf-btn active" onclick="filtrarCatalogo('todos')">Todas</button>
+            <button id="btn-mostrar-favs" class="rf-btn" onclick="filtrarCatalogo('favoritos')">
+                <i class="bi bi-heart-fill text-danger"></i> Mis Favoritas
+            </button>
+        </div>
+
+        <h2 class="rf-title">Catálogo de Rutinas</h2>
+        <div class="rf-field" style="max-width:300px; margin-bottom:20px;">
+            <label class="rf-label">Filtrar por categoría</label>
+            <select id="filtroCatCatalogo" class="rf-select" onchange="filtrarCatalogo('actual')">
+                <option value="TODAS">TODAS LAS CATEGORÍAS</option>
+                <option value="CUERPO_COMPLETO">CUERPO COMPLETO</option>
+                <option value="TREN_SUPERIOR">TREN SUPERIOR</option>
+                <option value="TREN_INFERIOR">TREN INFERIOR</option>
+                <option value="CARDIO">CARDIO / RESISTENCIA</option>
+            </select>
+        </div>
+
+        <div id="contenedorCatalogo"
+            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+        </div>
+    </div>
+
+    <div class="rf-overlay" id="overlay">
+        <div class="rf-modal">
+            <h3 id="modalTitulo">Configurar</h3>
+            <div class="rf-field"><label class="rf-label">Series</label><input id="mSeries" type="number"
+                    class="rf-input"></div>
+            <div class="rf-field"><label class="rf-label">Reps</label><input id="mReps" type="number" class="rf-input">
+            </div>
+            <div class="rf-field"><label class="rf-label">Descanso</label><input id="mDescanso" type="text"
+                    class="rf-input"></div>
+            <div class="rf-modal-actions">
+                <button class="rf-btn rf-btn-neutral" onclick="cerrarModal()">Cancelar</button>
+                <button class="rf-btn rf-btn-accent" onclick="confirmarEjercicio()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="rutinas/js/rutinas.js"></script>
+</body>
+
+</html>

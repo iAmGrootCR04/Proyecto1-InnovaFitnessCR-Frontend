@@ -1,0 +1,126 @@
+<div class="container py-5" style="max-width:1200px;">
+
+  <h3 class="fw-bold mb-4 text-center" style="letter-spacing:1px;">🏃 Ejercicios</h3>
+
+  <div id="form-ejercicio" style="background:#fff; border-radius:20px; padding:25px;
+              box-shadow:0 10px 25px rgba(0,0,0,0.15);
+              margin-bottom:30px;">
+
+    <input type="hidden" id="id">
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Nombre</label>
+        <input type="text" id="nombre" class="form-control" style="border-radius:12px; border:1px solid #ddd;">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Categoría</label>
+        <select id="categoria" class="form-select" style="border-radius:12px; border:1px solid #ddd;">
+          <option value="">Seleccione categoría</option>
+        </select>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label fw-semibold">Descripción</label>
+        <input type="text" id="descripcion" class="form-control" style="border-radius:12px; border:1px solid #ddd;">
+      </div>
+
+      <div class="col-12">
+        <label class="form-label fw-semibold">Imagen</label>
+        <div style="display:flex; gap:15px; align-items:flex-start;">
+          <div style="flex:1;">
+            <input type="file" id="imagenFile" class="form-control" accept="image/*"
+              style="border-radius:12px; border:1px solid #ddd;">
+            <small class="text-muted d-block mt-2">Selecciona una imagen (JPG, PNG)</small>
+          </div>
+          <div id="imagenPreview" style="width:100px; height:100px; border-radius:12px; 
+                   border:2px dashed #ddd; display:flex; align-items:center;
+                   justify-content:center; background:#f9f9f9; 
+                   overflow:hidden;">
+            <span style="color:#999; font-size:12px;">Vista previa</span>
+          </div>
+        </div>
+        <input type="hidden" id="imagenUrl">
+      </div>
+
+    </div>
+
+    <div class="mt-4" style="display:flex; gap:10px;">
+
+      <button id="btnCrear" onclick="crear()" style="background:#198754; color:#fff; border:none;
+               padding:10px 20px; border-radius:12px;
+               box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+        Crear
+      </button>
+
+      <button id="btnLimpiar" onclick="limpiar()" style="background:#0ea5e9; color:#fff; border:none;
+               padding:10px 20px; border-radius:12px;
+               box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+        Limpiar
+      </button>
+
+      <button id="btnActualizar" onclick="actualizar()" style="background:#ffc107; color:#000; border:none;
+               padding:10px 20px; border-radius:12px;
+               box-shadow:0 4px 10px rgba(0,0,0,0.2); display:none;">
+        Actualizar
+      </button>
+
+      <button id="btnCancelar" onclick="cancelarEdicion()" style="background:#ef4444; color:#fff; border:none;
+               padding:10px 20px; border-radius:12px;
+               box-shadow:0 4px 10px rgba(0,0,0,0.2); display:none;">
+        Cancelar
+      </button>
+
+    </div>
+
+  </div>
+
+  <div style="background:#fff; border-radius:20px; padding:15px 20px;
+              box-shadow:0 8px 20px rgba(0,0,0,0.12);
+              display:flex; justify-content:space-between; align-items:center;
+              margin-bottom:20px;">
+
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span style="font-weight:600;">🔎 Filtrar:</span>
+
+      <select id="filtroCategoria" style="border-radius:10px; border:1px solid #ddd;
+               padding:5px 10px; width:200px;">
+        <option value="TODOS">Todas</option>
+      </select>
+    </div>
+
+    <button onclick="obtener()" style="background:#0d6efd; color:#fff; border:none;
+             padding:6px 15px; border-radius:10px;
+             box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+      Recargar
+    </button>
+
+  </div>
+
+  <div style="background:#fff; border-radius:20px;
+              box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+
+        <thead style="background:#f8f9fa;">
+          <tr style="font-size:14px; color:#666;">
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Imagen</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody id="tabla"></tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+</div>

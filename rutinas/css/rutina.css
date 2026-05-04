@@ -1,0 +1,886 @@
+.rutina-wrap {
+    --rf-surface: #16181c;
+    --rf-surface2: #1e2127;
+    --rf-border: #2a2d35;
+    --rf-border2: #363a45;
+    --rf-accent: #a30000;
+    --rf-text: #454f5e;
+    --rf-text2: #a2aac2;
+    --rf-text3: #28458d;
+    --rf-danger: #ff5c5c;
+    --rf-info: #5cb8ff;
+    --rf-radius: 10px;
+    --rf-radius-lg: 16px;
+
+    font-family: 'DM Sans', sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    color: var(--rf-text);
+}
+
+/*2. HEADER Y TIPOGRAFÍA*/
+.rutina-wrap .rf-brand {
+    color: var(--rf-accent);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.rutina-wrap h2.rf-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--rf-text);
+    margin-bottom: 4px;
+}
+
+.rutina-wrap p.rf-sub {
+    color: var(--rf-text2);
+    font-size: 14px;
+    margin-bottom: 1.25rem;
+}
+
+/* Etiquetas de sección genéricas */
+.rutina-wrap .rf-sec-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--rf-text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+/*3. LAYOUT Y CONTENEDORES (CARDS/GRIDS)*/
+.rutina-wrap .rf-card {
+    background: var(--rf-surface);
+    border: 1px solid var(--rf-border);
+    border-radius: var(--rf-radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.rutina-wrap .rf-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Contenedor del catálogo de ejercicios */
+#contenedorCatalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/*4. FORMULARIOS Y ENTRADAS*/
+
+.rutina-wrap .rf-field {
+    margin-bottom: 14px;
+}
+
+.rutina-wrap .rf-field:last-child {
+    margin-bottom: 0;
+}
+
+.rutina-wrap .rf-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--rf-text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.rutina-wrap .rf-input,
+.rutina-wrap .rf-select,
+.rutina-wrap .rf-textarea {
+    width: 100%;
+    background: var(--rf-surface2);
+    border: 1px solid var(--rf-border);
+    border-radius: var(--rf-radius);
+    color: #f5f8fc;
+    padding: 10px 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.rutina-wrap .rf-input:focus,
+.rutina-wrap .rf-select:focus,
+.rutina-wrap .rf-textarea:focus {
+    border-color: var(--rf-border2);
+}
+
+.rutina-wrap .rf-textarea {
+    resize: vertical;
+}
+
+.rutina-wrap .rf-select option {
+    background: var(--rf-surface2);
+}
+
+/*5. LISTADO DE EJERCICIOS Y BADGES*/
+
+.rutina-wrap .rf-ej-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--rf-surface2);
+    margin-bottom: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--rf-border);
+    transition: border-color 0.2s;
+}
+
+.rutina-wrap .rf-ej-row:hover {
+    border-color: var(--rf-border2);
+}
+
+.rutina-wrap .rf-ej-nombre {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rf-text);
+}
+
+.rutina-wrap .rf-ej-musculo {
+    font-size: 12px;
+    color: var(--rf-text3);
+    margin-top: 2px;
+}
+
+/* Card detallada de ejercicio agregado */
+.rutina-wrap .rf-ag-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--rf-border);
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: var(--rf-surface2);
+}
+
+.rutina-wrap .rf-ag-num {
+    width: 24px;
+    height: 24px;
+    background: var(--rf-border2);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--rf-text2);
+}
+
+.rutina-wrap .rf-ag-info {
+    flex: 1;
+}
+
+.rutina-wrap .rf-ag-nombre {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rf-text);
+    margin-bottom: 4px;
+}
+
+/* Sistema de Badges (Etiquetas) */
+.rutina-wrap .rf-badges {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.rutina-wrap .rf-badge {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.rutina-wrap .rf-badge-s {
+    background: rgba(200, 245, 101, 0.12);
+    color: var(--rf-accent);
+}
+
+.rutina-wrap .rf-badge-r {
+    background: rgba(92, 184, 255, 0.12);
+    color: var(--rf-info);
+}
+
+.rutina-wrap .rf-badge-d {
+    background: var(--rf-border);
+    color: var(--rf-text2);
+}
+
+/*6. BOTONES*/
+
+.rutina-wrap .rf-btn {
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: var(--rf-radius);
+    border: none;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    transition: opacity 0.2s, transform 0.1s;
+    line-height: 1;
+}
+
+.rutina-wrap .rf-btn:hover {
+    opacity: 0.85;
+}
+
+.rutina-wrap .rf-btn:active {
+    transform: scale(0.98);
+}
+
+/* Variantes de botones */
+.rutina-wrap .rf-btn-accent {
+    background: var(--rf-accent);
+    color: #0e0f11;
+    width: 100%;
+    padding: 14px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    margin-top: 0.5rem;
+}
+
+.rutina-wrap .rf-btn-accent:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.rutina-wrap .rf-btn-info {
+    background: rgba(92, 184, 255, 0.1);
+    color: var(--rf-info);
+    border: 1px solid rgba(92, 184, 255, 0.3);
+    padding: 7px 14px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.rutina-wrap .rf-btn-info:hover {
+    background: rgba(92, 184, 255, 0.18);
+    opacity: 1;
+}
+
+.rutina-wrap .rf-btn-danger {
+    background: rgba(239, 124, 124, 0.1);
+    color: var(--rf-danger);
+    border: 1px solid rgba(252, 92, 92, 0.25);
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.rutina-wrap .rf-btn-danger:hover {
+    background: rgba(255, 92, 92, 0.18);
+    opacity: 1;
+}
+
+.rutina-wrap .rf-btn-neutral {
+    background: var(--rf-border);
+    color: var(--rf-text2);
+}
+
+
+/*7. MODAL Y OVERLAY*/
+
+.rf-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(53, 8, 8, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1060;
+    backdrop-filter: blur(4px);
+    color: #fdfdfd;
+}
+
+.rf-overlay.active {
+    display: flex;
+}
+
+.rf-modal {
+    background: linear-gradient(135deg, var(--rf-surface) 0%, var(--rf-surface2) 100%);
+    border: 1px solid var(--rf-border2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 1px 1px rgba(163, 0, 0, 0.2);
+    padding: 2rem;
+    border-radius: var(--rf-radius-lg);
+    width: 90%;
+    max-width: 450px;
+    animation: rfSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(8px);
+}
+
+/* Variante del modal base para detalles del ejercicio */
+.rf-modal.rf-modal-exercise-detail {
+    background: linear-gradient(135deg, #1a1d23 0%, #1e2127 100%);
+    max-width: 520px;
+}
+
+@keyframes rfSlideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.rf-modal h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f5f8fc;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.rf-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.25rem;
+    justify-content: center;
+}
+
+.rf-modal-actions .rf-btn {
+    flex: 1;
+}
+
+/* Cabecera del modal con estilo de tabla */
+.rf-modal-header-table {
+    background: linear-gradient(90deg, #a30000 0%, #752929 100%);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-align: center;
+    margin: -2rem -2rem 1.5rem -2rem;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+
+/*7.1 MODAL PARA DETALLES DEL EJERCICIO*/
+
+.rf-modal-exercise-detail {
+    max-width: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fondo decorativo del modal */
+.rf-modal-exercise-detail::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(163, 0, 0, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.rf-modal-exercise-detail h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.3px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Contenedor principal de detalles */
+.rf-modal-exercise-detail .rf-exercise-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Imagen del ejercicio */
+.rf-modal-exercise-detail .rf-exercise-image {
+    width: 100%;
+    height: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--rf-border2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4),
+        inset 0 0 1px 1px rgba(163, 0, 0, 0.15);
+}
+
+.rf-modal-exercise-detail .rf-exercise-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Sección de información del ejercicio */
+.rf-modal-exercise-detail .rf-exercise-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Item de información */
+.rf-modal-exercise-detail .rf-info-item {
+    padding: 12px;
+    background: rgba(163, 0, 0, 0.25);
+    border: 1.5px solid rgba(163, 0, 0, 0.5);
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+.rf-modal-exercise-detail .rf-info-item:hover {
+    background: rgba(163, 0, 0, 0.35);
+    border-color: var(--rf-accent);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(163, 0, 0, 0.2);
+}
+
+.rf-modal-exercise-detail .rf-info-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #c9d2e0;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.rf-modal-exercise-detail .rf-info-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.rf-modal-exercise-detail .rf-info-unit {
+    font-size: 14px;
+    color: #d4dce8;
+    margin-left: 6px;
+    font-weight: 500;
+}
+
+/* Sección de estadísticas en grid */
+.rf-modal-exercise-detail .rf-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.rf-modal-exercise-detail .rf-stat-card {
+    padding: 14px;
+    background: linear-gradient(135deg, rgba(163, 0, 0, 0.3) 0%, rgba(117, 41, 41, 0.2) 100%);
+    border: 1.5px solid rgba(163, 0, 0, 0.4);
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.rf-modal-exercise-detail .rf-stat-card:hover {
+    border-color: var(--rf-accent);
+    background: linear-gradient(135deg, rgba(163, 0, 0, 0.4) 0%, rgba(117, 41, 41, 0.3) 100%);
+    box-shadow: 0 4px 12px rgba(163, 0, 0, 0.25);
+}
+
+.rf-modal-exercise-detail .rf-stat-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ff6b6b;
+    margin-bottom: 6px;
+}
+
+.rf-modal-exercise-detail .rf-stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #c9d2e0;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Sección de descripción */
+.rf-modal-exercise-detail .rf-description {
+    padding: 14px;
+    background: rgba(163, 0, 0, 0.15);
+    border: 1.5px solid rgba(163, 0, 0, 0.3);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.rf-modal-exercise-detail .rf-description-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #c9d2e0;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.rf-modal-exercise-detail .rf-description-text {
+    font-size: 14px;
+    color: #e0e6f0;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+/* Badges de dificultad/tipo */
+.rf-modal-exercise-detail .rf-exercise-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.rf-modal-exercise-detail .rf-tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+}
+
+.rf-modal-exercise-detail .rf-tag-difficulty {
+    background: rgba(163, 0, 0, 0.35);
+    color: #ff8a8a;
+    border: 1.5px solid rgba(163, 0, 0, 0.5);
+    font-weight: 700;
+}
+
+.rf-modal-exercise-detail .rf-tag-difficulty:hover {
+    background: rgba(163, 0, 0, 0.45);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(163, 0, 0, 0.35);
+}
+
+.rf-modal-exercise-detail .rf-tag-type {
+    background: rgba(92, 184, 255, 0.25);
+    color: #7dd3fc;
+    border: 1.5px solid rgba(92, 184, 255, 0.4);
+    font-weight: 700;
+}
+
+.rf-modal-exercise-detail .rf-tag-type:hover {
+    background: rgba(92, 184, 255, 0.35);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(92, 184, 255, 0.25);
+}
+
+/* Botones de acción */
+.rf-modal-exercise-detail .rf-exercise-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rf-border);
+}
+
+.rf-modal-exercise-detail .rf-exercise-actions .rf-btn {
+    flex: 1;
+}
+
+/*7.2 MODAL PARA RUTINA CON LISTA DE EJERCICIOS*/
+
+.rf-modal-routine {
+    max-width: 700px;
+    max-height: 90vh;
+    background: linear-gradient(135deg, #1a1d24 0%, #212530 100%);
+    display: flex;
+    flex-direction: column;
+}
+
+.rf-modal-routine h3 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Información resumida de la rutina */
+.rf-modal-routine .rf-routine-info {
+    background: linear-gradient(90deg, rgba(163, 0, 0, 0.2) 0%, rgba(163, 0, 0, 0.1) 100%);
+    border: 1.5px solid rgba(163, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 1.5rem;
+    font-size: 14px;
+    color: #d4dce8;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Contenedor de lista de ejercicios */
+.rf-modal-routine .rf-ej-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 8px;
+}
+
+.rf-modal-routine .rf-ej-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.rf-modal-routine .rf-ej-list::-webkit-scrollbar-track {
+    background: rgba(163, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.rf-modal-routine .rf-ej-list::-webkit-scrollbar-thumb {
+    background: rgba(163, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+.rf-modal-routine .rf-ej-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(163, 0, 0, 0.5);
+}
+
+/* Item de ejercicio en la lista */
+.rf-modal-routine .rf-ej-list-item {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: linear-gradient(135deg, rgba(92, 184, 255, 0.08) 0%, rgba(163, 0, 0, 0.08) 100%);
+    border: 1.5px solid rgba(92, 184, 255, 0.2);
+    border-radius: 12px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rf-modal-routine .rf-ej-list-item:hover {
+    border-color: var(--rf-accent);
+    background: linear-gradient(135deg, rgba(92, 184, 255, 0.15) 0%, rgba(163, 0, 0, 0.15) 100%);
+    box-shadow: 0 8px 20px rgba(163, 0, 0, 0.15);
+    transform: translateX(4px);
+}
+
+/* Número de ejercicio */
+.rf-modal-routine .rf-ej-num {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #a30000 0%, #752929 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #ffffff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(163, 0, 0, 0.3);
+}
+
+/* Información del ejercicio */
+.rf-modal-routine .rf-ej-item-info {
+    flex: 1;
+}
+
+.rf-modal-routine .rf-ej-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+.rf-modal-routine .rf-ej-item-stats {
+    font-size: 12px;
+    color: #b8c5d6;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.rf-modal-routine .rf-ej-item-stat {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.rf-modal-routine .rf-ej-item-stat-label {
+    color: #7dd3fc;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.rf-modal-routine .rf-ej-item-stat-value {
+    color: #e0e6f0;
+    font-weight: 600;
+}
+
+/* Botón de eliminar/opciones */
+.rf-modal-routine .rf-ej-item-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.rf-modal-routine .rf-ej-item-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(163, 0, 0, 0.2);
+    color: #ff8a8a;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.rf-modal-routine .rf-ej-item-btn:hover {
+    background: rgba(163, 0, 0, 0.35);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(163, 0, 0, 0.25);
+}
+
+/* Resumen total */
+.rf-modal-routine .rf-total-summary {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1.5px solid rgba(163, 0, 0, 0.2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+}
+
+.rf-modal-routine .rf-summary-item {
+    padding: 12px;
+    background: rgba(92, 184, 255, 0.1);
+    border: 1px solid rgba(92, 184, 255, 0.2);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.rf-modal-routine .rf-summary-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7dd3fc;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.rf-modal-routine .rf-summary-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+/* Botones de acción del modal */
+.rf-modal-routine .rf-routine-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1.5px solid rgba(163, 0, 0, 0.2);
+}
+
+.rf-modal-routine .rf-routine-actions .rf-btn {
+    flex: 1;
+}
+
+/*8. TABLAS PERSONALIZADAS*/
+
+.rf-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.rf-custom-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+}
+
+.rf-custom-table th {
+    background: #b44a4a;
+    color: white;
+    padding: 8px;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.rf-td-ej {
+    background: #e9ecef;
+    color: #333;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.rf-td-val {
+    background: #ced4da;
+    color: #333;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.rf-ej-thumb,
+.rf-ag-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-right: 12px;
+    flex-shrink: 0;
+    background: #171417;
+}
+
+.rf-ej-thumb img,
+.rf-ag-thumb img,
+.rf-detalle-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rf-ej-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rf-detalle-ej {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rf-detalle-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+}
